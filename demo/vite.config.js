@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^geotiff-jpeg2000\/worker$/, replacement: fileURLToPath(new URL('../dist/worker.js', import.meta.url)) },
+      { find: /^geotiff-jpeg2000\/geotiff-worker$/, replacement: fileURLToPath(new URL('../dist/geotiff-worker.js', import.meta.url)) },
       { find: /^geotiff-jpeg2000$/, replacement: fileURLToPath(new URL('../dist/index.js', import.meta.url)) },
     ],
   },

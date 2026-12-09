@@ -19,9 +19,10 @@ export type AddDecoder = (
  * same geotiff copy that reads the files.
  */
 export function registerJpeg2000(addDecoder: AddDecoder, options: RegisterOptions = {}): void {
-  const { compressions = [34712], ...decoderOptions } = options;
+  const { compressions = [33005, 34712], preferWorker = false, ...decoderOptions } = options;
   const Decoder = createJpeg2000Decoder(decoderOptions);
-  // preferWorker=false (geotiff 3.x): geotiff's own pool workers never see this registration,
-  // so decode where geotiff calls from and let `options.pool` move the work off-thread.
-  addDecoder(compressions, async () => Decoder, undefined, false);
+  // geotiff 3.x only. By default geotiff's own pool workers don't know this decoder, so it runs
+  // where geotiff calls from and `options.pool` moves the work off-thread. With preferWorker,
+  // 3.x hands the tiles to its Pool, whose workers must run `geotiff-jpeg2000/geotiff-worker`.
+  addDecoder(compressions, async () => Decoder, undefined, preferWorker);
 }

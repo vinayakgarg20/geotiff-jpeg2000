@@ -40,6 +40,11 @@ export interface DecoderOptions extends CodecOptions {
 }
 
 export interface RegisterOptions extends DecoderOptions {
-  /** TIFF compression codes to register for. Defaults to `[34712]`. */
+  /** TIFF compression codes to register for. Defaults to `[33005, 34712]` (Aperio RGB, generic). */
   compressions?: number[];
+  /**
+   * geotiff.js 3.x only: let geotiff's own `Pool` decode these tiles. Its workers must run
+   * `geotiff-jpeg2000/geotiff-worker`. Defaults to `false`.
+   */
+  preferWorker?: boolean;
 }
