@@ -1,6 +1,6 @@
 {
   "name": "geotiff-jpeg2000",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JPEG 2000 decoder for geotiff.js (TIFF compression 34712), using OpenJPEG compiled to WebAssembly",
   "license": "MIT",
   "author": "Vinayak Garg",
@@ -19,6 +19,15 @@
   ],
   "type": "module",
   "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "worker": [
+        "./dist/worker.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
