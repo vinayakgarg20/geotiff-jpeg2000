@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>geotiff-jpeg2000 demo</title>
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+      canvas { border: 1px solid #ccc; max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <p><a href="./">OpenSeadragon viewer</a> · <a href="https://github.com/vinayakgarg20/geotiff-jpeg2000">GitHub</a> · <a href="https://www.npmjs.com/package/geotiff-jpeg2000">npm</a></p>
+    <h1>geotiff-jpeg2000</h1>
+    <p>A JPEG 2000 compressed TIFF (compression 34712, uint16) read with geotiff.js, decoded in workers.</p>
+    <canvas id="view"></canvas>
+    <pre id="log"></pre>
+    <script type="module" src="./decode.js"></script>
+  </body>
+</html>

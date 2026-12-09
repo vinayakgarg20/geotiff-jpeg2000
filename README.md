@@ -1,5 +1,9 @@
 # geotiff-jpeg2000
 
+[![npm](https://img.shields.io/npm/v/geotiff-jpeg2000)](https://www.npmjs.com/package/geotiff-jpeg2000) [![CI](https://github.com/vinayakgarg20/geotiff-jpeg2000/actions/workflows/ci.yml/badge.svg)](https://github.com/vinayakgarg20/geotiff-jpeg2000/actions/workflows/ci.yml)
+
+**[Live demo](https://vinayakgarg20.github.io/geotiff-jpeg2000/)**: an Aperio JPEG 2000 slide in OpenSeadragon, or open your own file (it stays in your browser).
+
 JPEG 2000 decoding for [geotiff.js](https://github.com/geotiffjs/geotiff.js), so TIFFs with JPEG 2000 tiles can be read in the browser without converting them first. Two common examples are 10x Genomics Xenium morphology images (compression 34712) and Aperio SVS slides saved as JPEG 2000 (33005). Bio-Formats can also write JPEG 2000 OME-TIFFs.
 
 Decoding is done by [OpenJPEG](https://github.com/uclouvain/openjpeg) compiled to WebAssembly, from [`@cornerstonejs/codec-openjpeg`](https://github.com/cornerstonejs/codecs). It handles 8- and 16-bit samples, one or more components, lossless and lossy codestreams, tiles stored as bare codestreams or as JP2 files, and HTJ2K. The WebAssembly (about 100 KB gzipped) is only fetched when the first JPEG 2000 tile is decoded.
@@ -118,7 +122,7 @@ Aperio 33005 was checked against OpenSlide's `CMU-1-JP2K-33005.svs`: seven tiles
 ```sh
 npm test                           # builds, then runs the tests in Node
 python scripts/make-fixtures.py    # regenerates test/fixtures (numpy, tifffile, imagecodecs)
-npx vite --config demo/vite.config.js   # browser demo
+npx vite --config demo/vite.config.js   # browser demo: OpenSeadragon viewer + decode.html
 ```
 
 The fixtures are synthetic images, so the repository contains no third-party image data.

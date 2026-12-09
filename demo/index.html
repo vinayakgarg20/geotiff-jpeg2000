@@ -2,17 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>geotiff-jpeg2000 demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JPEG 2000 TIFFs in OpenSeadragon · geotiff-jpeg2000</title>
+    <meta
+      name="description"
+      content="Open JPEG 2000 TIFFs (Aperio SVS 33005, Xenium morphology 34712) in the browser with geotiff.js, GeoTIFFTileSource and OpenSeadragon."
+    />
     <style>
-      body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
-      canvas { border: 1px solid #ccc; max-width: 100%; }
+      body { font: 14px/1.45 system-ui, sans-serif; margin: 16px; max-width: 1200px; }
+      #viewer { width: 100%; height: 68vh; background: #111; }
+      form { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; align-items: center; }
+      input[type='url'] { flex: 1; min-width: 18em; }
+      small { color: #555; }
     </style>
   </head>
   <body>
-    <h1>geotiff-jpeg2000</h1>
-    <p>A JPEG 2000 compressed TIFF (compression 34712, uint16) read with geotiff.js, decoded in workers.</p>
-    <canvas id="view"></canvas>
+    <h1>JPEG 2000 TIFFs in OpenSeadragon</h1>
+    <p>
+      <a href="https://github.com/vinayakgarg20/geotiff-jpeg2000">geotiff-jpeg2000</a> decodes JPEG 2000 tiles
+      (Aperio SVS 33005, 10x Xenium morphology 34712) inside geotiff.js's worker pool, so
+      <a href="https://github.com/pearcetm/GeoTIFFTileSource">GeoTIFFTileSource</a> can show them in OpenSeadragon.
+      Nothing is converted or uploaded: tiles are read with range requests, or from your own file, and decoded in this page.
+      · <a href="./decode.html">geotiff.js only</a> · <a href="https://www.npmjs.com/package/geotiff-jpeg2000">npm</a>
+    </p>
+    <form id="open-url">
+      <select id="sample">
+        <option value="CMU-1-JP2K-33005-small.tif">Aperio JPEG 2000 slide (33005), 11500×8223</option>
+        <option value="rgb8-le.tif">Synthetic RGB (34712), 300×200</option>
+      </select>
+      <input type="file" id="file" accept=".tif,.tiff,.svs" />
+      <input type="url" id="url" placeholder="Or a URL that allows CORS and range requests" />
+      <button>Open URL</button>
+    </form>
+    <div id="viewer"></div>
     <pre id="log"></pre>
-    <script type="module" src="./main.js"></script>
+    <p>
+      <small>
+        Slide: levels 2–3 of <code>CMU-1-JP2K-33005.svs</code> from the
+        <a href="https://openslide.cs.cmu.edu/download/openslide-testdata/Aperio/">OpenSlide test data</a> (CC0), with
+        the original tiles copied unchanged. 16-bit images open but look dark, because GeoTIFFTileSource maps them to
+        the full 0–65535 range.
+      </small>
+    </p>
+    <script type="module" src="./openseadragon.js"></script>
   </body>
 </html>

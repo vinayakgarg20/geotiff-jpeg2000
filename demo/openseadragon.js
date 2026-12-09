@@ -49,5 +49,7 @@ document.getElementById('open-url').addEventListener('submit', (event) => {
   open(url, url);
 });
 
-// A synthetic 300x200 RGB TIFF with JPEG 2000 tiles from the test fixtures.
-open(new URL('rgb8-le.tif', location.href).href, 'rgb8-le.tif');
+const sample = document.getElementById('sample');
+const openSample = () => open(new URL(sample.value, location.href).href, sample.value);
+sample.addEventListener('change', openSample);
+openSample();

@@ -1,0 +1,47 @@
+name: Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx vite build --config demo/vite.config.js
+        env:
+          DEMO_BASE: /geotiff-jpeg2000/
+      # The demo slide is release data, not repository data (scripts/make-demo-slide.py).
+      - run: >-
+          curl -fsSL -o demo-dist/CMU-1-JP2K-33005-small.tif
+          https://github.com/${{ github.repository }}/releases/download/v0.2.0/CMU-1-JP2K-33005-small.tif
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo-dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
